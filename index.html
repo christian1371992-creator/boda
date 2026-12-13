@@ -461,47 +461,41 @@
                     <div class="editorial-photo-wrap">
                         <!-- Adornos botánicos contenidos dentro del marco seguro -->
                         <svg class="absolute top-1 left-1 w-14 h-14 z-20 pointer-events-none" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M64 14 C40 20, 22 38, 14 64" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"/>
-                            <path d="M48 20 C41 14, 33 15, 29 20 C35 23, 42 23, 48 20 Z" stroke="#6A7B64" stroke-width="1"/>
-                            <path d="M32 34 C24 29, 17 31, 14 37 C20 39, 27 38, 32 34 Z" stroke="#6A7B64" stroke-width="1"/>
-                            <circle cx="52" cy="17" r="3" stroke="#B89758" stroke-width="1"/>
+                            <path d="M64 14 C40 20, 22 38, 14 64" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"></path>
+                            <path d="M48 20 C41 14, 33 15, 29 20 C35 23, 42 23, 48 20 Z" stroke="#6A7B64" stroke-width="1"></path>
+                            <path d="M32 34 C24 29, 17 31, 14 37 C20 39, 27 38, 32 34 Z" stroke="#6A7B64" stroke-width="1"></path>
+                            <circle cx="52" cy="17" r="3" stroke="#B89758" stroke-width="1"></circle>
                         </svg>
 
                         <div class="editorial-photo-frame">
-                            <img 
-                                id="couple-portrait-img"
-                                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" 
-                                alt="Águeda y Christian" 
-                                style="object-fit: cover; object-position: center 22%;"
-                                class="w-full h-full rounded-t-full rounded-b-xl bg-ivory"
-                            >
+                            <img id="couple-portrait-img" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Águeda y Christian en el columpio mirando al valle" style="object-fit: cover; object-position: center 45%;" class="w-full h-full rounded-t-full rounded-b-xl bg-ivory">
                         </div>
 
                         <svg class="absolute bottom-1 right-1 w-14 h-14 z-20 pointer-events-none" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M16 66 C40 60, 58 42, 66 16" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"/>
-                            <path d="M32 60 C39 66, 47 65, 51 60 C45 57, 38 57, 32 60 Z" stroke="#6A7B64" stroke-width="1"/>
-                            <path d="M48 46 C56 51, 63 49, 66 43 C60 41, 53 42, 48 46 Z" stroke="#6A7B64" stroke-width="1"/>
-                            <circle cx="28" cy="63" r="3" stroke="#B89758" stroke-width="1"/>
+                            <path d="M16 66 C40 60, 58 42, 66 16" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"></path>
+                            <path d="M32 60 C39 66, 47 65, 51 60 C45 57, 38 57, 32 60 Z" stroke="#6A7B64" stroke-width="1"></path>
+                            <path d="M48 46 C56 51, 63 49, 66 43 C60 41, 53 42, 48 46 Z" stroke="#6A7B64" stroke-width="1"></path>
+                            <circle cx="28" cy="63" r="3" stroke="#B89758" stroke-width="1"></circle>
                         </svg>
                     </div>
 
-                    <!-- Panel discreto para subir foto y exportar index.html (se oculta automáticamente en el archivo exportado) -->
+                    <!-- Panel discreto para personalizar fotos y exportar index.html listo para GitHub Pages -->
                     <div id="photo-customizer-panel" class="mt-6 w-full bg-ivory/90 rounded-2xl p-4 border border-gold/40 text-center">
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="text-[10px] uppercase tracking-wider font-semibold text-goldDark">
-                                <i class="fa-solid fa-camera mr-1"></i> Personalizar foto
+                                <i class="fa-solid fa-camera mr-1"></i> Personalizar fotos antes de subir
                             </span>
                             <button type="button" id="btn-guest-preview" class="text-[11px] font-medium text-charcoal/65 hover:text-charcoal underline">
                                 Vista invitado
                             </button>
                         </div>
                         <p class="text-xs text-charcoal/75 leading-relaxed mb-3">
-                            Sube vuestra foto para incrustarla en el código y descarga el <strong>index.html</strong> listo para Netlify Drop.
+                            Selecciona vuestra foto del columpio (o cualquier foto del restaurante) para incrustarla fija en el archivo y descarga el <strong>index.html</strong> definitivo.
                         </p>
                         <div class="flex flex-col gap-2">
                             <label for="upload-couple-photo" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ivoryCard hover:bg-ivoryDark border border-gold/45 text-xs font-semibold text-charcoal cursor-pointer transition-colors">
                                 <i class="fa-solid fa-image text-goldDark"></i>
-                                <span id="upload-photo-label">Elegir vuestra foto</span>
+                                <span id="upload-photo-label">Elegir foto principal (columpio)</span>
                             </label>
                             <input type="file" id="upload-couple-photo" accept="image/*" class="hidden">
 
@@ -546,65 +540,65 @@
             </section>
 
             <!-- 4. LUGAR DE CELEBRACIÓN: EL GALLINERO DE VILLALBA -->
+            <!-- 4. LUGAR DE CELEBRACIÓN: RESTAURANTE EL GALLINERO (COLLADO VILLALBA) -->
             <section id="lugar" class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-7 shadow-sm border border-gold/30 text-center fade-section">
                 <span class="font-script text-3xl text-goldDark block">El escenario de nuestro día</span>
-                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal">El Gallinero de Villalba</h2>
-                <p class="text-[11px] uppercase tracking-[0.2em] text-sage font-semibold mt-1">Collado Villalba · Sierra de Guadarrama, Madrid</p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal">Restaurante El Gallinero</h2>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-sage font-semibold mt-1">Cortijo El Gallinero · Collado Villalba, Sierra de Guadarrama</p>
                 <p class="text-sm text-charcoal/75 mt-3 leading-relaxed font-light">
-                    Enclavado en plena Sierra de Guadarrama, rodeado de jardines, árboles centenarios y rincones llenos de encanto donde celebraremos la ceremonia, el cóctel y el banquete.
+                    Un elegante caserón rústico de piedra y madera con patio ajardinado y encinas centenarias en plena Sierra de Guadarrama, donde celebraremos juntos la ceremonia, el cóctel y el banquete.
                 </p>
 
-                <!-- Galería fotográfica responsiva en una columna limpia en móvil -->
+                <!-- Galería fotográfica del espacio (caserón rústico, jardines y carpa/salón iluminado) -->
                 <div class="space-y-3 my-6">
-                    <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-52 bg-ivoryDark">
-                        <img 
-                            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" 
-                            alt="Jardines de ceremonia al aire libre"
-                            class="w-full h-full object-cover"
-                            onerror="handleVenueFallback(this, 'Jardines de Ceremonia al Aire Libre')"
-                        >
-                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
-                        <p class="absolute bottom-3 left-4 right-4 text-left font-serif italic text-base text-white">Jardines de ceremonia al aire libre</p>
+                    <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-56 bg-ivoryDark group">
+                        <img id="venue-img-1" src="https://grupoelgallinero.com/wp-content/uploads/2021/05/cortijo_46.jpg" alt="Caserón rústico y jardines de Restaurante El Gallinero" class="w-full h-full object-cover" onerror="handleVenuePhotoError(this, 'https://images.unsplash.com/photo-1510076857177-7470076d4098?auto=format&amp;fit=crop&amp;w=1000&amp;q=85', 'Caserón Rústico y Jardines · El Gallinero')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent pointer-events-none"></div>
+                        <p class="absolute bottom-3 left-4 right-24 text-left font-serif italic text-base text-white pointer-events-none">Caserón de piedra, madera y jardines</p>
+                        <label for="upload-venue-1" data-customizer-only="true" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-charcoal/75 hover:bg-charcoal text-white text-[10px] font-medium cursor-pointer backdrop-blur-sm transition-colors">
+                            <i class="fa-solid fa-camera mr-1"></i> Cambiar
+                        </label>
+                        <input type="file" id="upload-venue-1" accept="image/*" class="hidden">
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
-                        <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-36 bg-ivoryDark">
-                            <img 
-                                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80" 
-                                alt="Terrazas al atardecer"
-                                class="w-full h-full object-cover"
-                                onerror="handleVenueFallback(this, 'Terrazas al Atardecer')"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
-                            <p class="absolute bottom-2.5 left-3 right-3 text-left font-serif italic text-xs sm:text-sm text-white">Terrazas iluminadas</p>
+                        <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-40 bg-ivoryDark group">
+                            <img id="venue-img-2" src="https://grupoelgallinero.com/wp-content/uploads/2021/05/Cortijo-El-Gallinero-Bienvenidos.jpg" alt="Patio ajardinado y ceremonia civil en El Gallinero" class="w-full h-full object-cover" onerror="handleVenuePhotoError(this, 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&amp;fit=crop&amp;w=800&amp;q=85', 'Patio Ajardinado')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent pointer-events-none"></div>
+                            <p class="absolute bottom-2.5 left-3 right-3 text-left font-serif italic text-xs sm:text-sm text-white pointer-events-none">Patio ajardinado de bienvenida</p>
+                            <label for="upload-venue-2" data-customizer-only="true" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-charcoal/75 hover:bg-charcoal text-white text-[10px] font-medium cursor-pointer backdrop-blur-sm transition-colors">
+                                <i class="fa-solid fa-camera"></i>
+                            </label>
+                            <input type="file" id="upload-venue-2" accept="image/*" class="hidden">
                         </div>
 
-                        <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-36 bg-ivoryDark">
-                            <img 
-                                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=80" 
-                                alt="Banquete en la sierra"
-                                class="w-full h-full object-cover"
-                                onerror="handleVenueFallback(this, 'Banquete en la Sierra')"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
-                            <p class="absolute bottom-2.5 left-3 right-3 text-left font-serif italic text-xs sm:text-sm text-white">Banquete en la sierra</p>
+                        <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-40 bg-ivoryDark group">
+                            <img id="venue-img-3" src="https://grupoelgallinero.com/wp-content/uploads/2021/05/Cortijo-El-Gallinero-camino.jpg" alt="Paseo ajardinado y salón acristalado en El Gallinero" class="w-full h-full object-cover" onerror="handleVenuePhotoError(this, 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&amp;fit=crop&amp;w=800&amp;q=85', 'Salón y Entorno Natural')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-transparent pointer-events-none"></div>
+                            <p class="absolute bottom-2.5 left-3 right-3 text-left font-serif italic text-xs sm:text-sm text-white pointer-events-none">Entorno natural en la Sierra</p>
+                            <label for="upload-venue-3" data-customizer-only="true" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-charcoal/75 hover:bg-charcoal text-white text-[10px] font-medium cursor-pointer backdrop-blur-sm transition-colors">
+                                <i class="fa-solid fa-camera"></i>
+                            </label>
+                            <input type="file" id="upload-venue-3" accept="image/*" class="hidden">
                         </div>
                     </div>
+
+                    <a href="https://grupoelgallinero.com/galeria-de-imagenes/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-medium text-goldDark hover:text-charcoal underline underline-offset-4 pt-1">
+                        <i class="fa-regular fa-images"></i>
+                        <span>Ver galería oficial completa de El Gallinero</span>
+                    </a>
                 </div>
 
-                <!-- Dirección y botón directo a Google Maps -->
+                <!-- Dirección exacta y botón directo a Google Maps -->
                 <div class="bg-ivory rounded-2xl p-4 border border-gold/25 text-center space-y-3">
                     <div>
                         <p class="text-[11px] uppercase tracking-[0.18em] text-sage font-semibold">Sábado, 21 de agosto de 2027 · 18:00 h</p>
-                        <p class="font-serif text-lg font-semibold text-charcoal mt-0.5">El Gallinero de Villalba</p>
-                        <p class="text-xs text-charcoal/75 mt-0.5">Carretera de Moralzarzal, Km 1.5, Collado Villalba, Madrid</p>
+                        <p class="font-serif text-lg font-semibold text-charcoal mt-0.5">Restaurante El Gallinero</p>
+                        <p class="text-xs text-charcoal/75 mt-0.5">Carretera de Navacerrada, M-601, km 0,600 · 28400 Collado Villalba, Madrid</p>
                     </div>
-                    <a href="https://www.google.com/maps/search/?api=1&query=El+Gallinero+de+Villalba+Carretera+de+Moralzarzal+Km+1.5+Collado+Villalba+Madrid" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-sage hover:bg-sageDark text-white text-xs uppercase tracking-widest font-semibold transition-colors shadow-sm">
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+El+Gallinero+Carretera+de+Navacerrada+M-601+km+0.600+28400+Collado+Villalba+Madrid&amp;query_place_id=ChIJPXd3wQB0QQ0RRrOYcU-SwQM" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-sage hover:bg-sageDark text-white text-xs uppercase tracking-widest font-semibold transition-colors shadow-sm">
                         <i class="fa-solid fa-location-dot"></i>
-                        <span>Cómo llegar (Google Maps)</span>
+                        <span>Abrir ubicación en Google Maps</span>
                     </a>
                 </div>
             </section>
@@ -704,7 +698,22 @@
                         <h3 class="font-serif text-lg font-semibold text-charcoal">Parking privado gratuito</h3>
                         <p class="text-[11px] uppercase tracking-widest text-sage font-semibold mt-0.5 mb-2">En la propia finca</p>
                         <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed font-light">
-                            El Gallinero de Villalba cuenta con amplio aparcamiento privado y gratuito dentro del recinto para todos los invitados.
+                            Restaurante El Gallinero cuenta con amplio aparcamiento privado y gratuito dentro del recinto para todos los invitados.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 3: Alojamiento con 10% de descuento exclusivo -->
+                    <div class="bg-ivory rounded-2xl p-5 border-2 border-gold/60 text-center">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-raspberry text-white text-[10px] uppercase tracking-widest font-semibold mb-2.5">
+                            Exclusivo Invitados
+                        </span>
+                        <div class="w-11 h-11 mx-auto rounded-full bg-ivoryCard border border-gold/40 flex items-center justify-center text-raspberry mb-2.5">
+                            <i class="fa-solid fa-hotel text-base"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-charcoal">Alojamiento con 10% de descuento</h3>
+                        <p class="text-[11px] uppercase tracking-widest text-sage font-semibold mt-0.5 mb-2">Hotel FC Villalba (a 250 m)</p>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed font-light">
+                            Disponemos de un <strong>10% de descuento exclusivo</strong> en el Hotel FC Villalba (junto a la finca). Márcalo en el formulario de confirmación para enviarte los datos de reserva.
                         </p>
                     </div>
 
@@ -953,33 +962,7 @@
                     window.scrollTo(0, 0);
                 }, 380);
             }
-
-            if (envelopeBox) {
-                envelopeBox.addEventListener("click", openEnvelope);
-                envelopeBox.addEventListener("keydown", function (e) {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        openEnvelope();
-                    }
-                });
-            }
-
-            if (waxSealTrigger) {
-                waxSealTrigger.addEventListener("click", function (e) {
-                    e.stopPropagation();
-                    openEnvelope();
-                });
-            }
-
-            if (btnOpenEnvelope) {
-                btnOpenEnvelope.addEventListener("click", openEnvelope);
-            }
-
-            if (btnReopenEnvelope) {
-                btnReopenEnvelope.addEventListener("click", closeEnvelope);
-            }
-
-            // 3. PERSONALIZAR FOTO Y EXPORTAR INDEX.HTML LISTO PARA NETLIFY DROP
+            // 3. PERSONALIZAR FOTOS Y EXPORTAR INDEX.HTML LISTO PARA GITHUB PAGES
             var uploadInput = document.getElementById("upload-couple-photo");
             var uploadLabel = document.getElementById("upload-photo-label");
             var coupleImg = document.getElementById("couple-portrait-img");
@@ -988,8 +971,11 @@
             var btnExportHtml = document.getElementById("btn-export-html");
             var exportStatusMsg = document.getElementById("export-status-msg");
 
-            if (document.documentElement.getAttribute("data-exported-guest") === "true" && customizerPanel) {
-                customizerPanel.remove();
+            if (document.documentElement.getAttribute("data-exported-guest") === "true") {
+                if (customizerPanel) customizerPanel.remove();
+                document.querySelectorAll('[data-customizer-only="true"]').forEach(function (el) {
+                    el.remove();
+                });
             }
 
             function processImageToBase64(file, callback) {
@@ -1026,26 +1012,38 @@
                 reader.readAsDataURL(file);
             }
 
-            if (uploadInput && coupleImg) {
-                uploadInput.addEventListener("change", function (event) {
+            function bindImageUploader(inputId, imgId, labelEl, successText) {
+                var inputEl = document.getElementById(inputId);
+                var imgEl = document.getElementById(imgId);
+                if (!inputEl || !imgEl) return;
+
+                inputEl.addEventListener("change", function (event) {
                     var file = event.target.files && event.target.files[0];
                     if (!file) return;
 
-                    uploadLabel.textContent = "Cargando foto...";
+                    if (labelEl) labelEl.textContent = "Cargando foto...";
                     processImageToBase64(file, function (base64Url) {
-                        coupleImg.src = base64Url;
-                        uploadLabel.textContent = "Cambiar foto";
+                        imgEl.src = base64Url;
+                        if (labelEl) labelEl.textContent = "Cambiar foto";
                         if (exportStatusMsg) {
-                            exportStatusMsg.textContent = "✓ Foto lista. Pulsa «Descargar index.html listo».";
+                            exportStatusMsg.textContent = successText || "✓ Foto cargada. Pulsa «Descargar index.html listo».";
                             exportStatusMsg.style.opacity = "1";
                         }
                     });
                 });
             }
 
+            bindImageUploader("upload-couple-photo", "couple-portrait-img", uploadLabel, "✓ Foto principal lista. Pulsa «Descargar index.html listo».");
+            bindImageUploader("upload-venue-1", "venue-img-1", null, "✓ Foto 1 de El Gallinero actualizada.");
+            bindImageUploader("upload-venue-2", "venue-img-2", null, "✓ Foto 2 de El Gallinero actualizada.");
+            bindImageUploader("upload-venue-3", "venue-img-3", null, "✓ Foto 3 de El Gallinero actualizada.");
+
             if (btnGuestPreview && customizerPanel) {
                 btnGuestPreview.addEventListener("click", function () {
                     customizerPanel.style.display = "none";
+                    document.querySelectorAll('[data-customizer-only="true"]').forEach(function (el) {
+                        el.style.display = "none";
+                    });
                 });
             }
 
@@ -1058,11 +1056,17 @@
                     if (clonedPanel) {
                         clonedPanel.remove();
                     }
+                    docClone.querySelectorAll('[data-customizer-only="true"]').forEach(function (el) {
+                        el.remove();
+                    });
 
-                    var clonedImg = docClone.querySelector("#couple-portrait-img");
-                    if (clonedImg && coupleImg) {
-                        clonedImg.setAttribute("src", coupleImg.src);
-                    }
+                    ["couple-portrait-img", "venue-img-1", "venue-img-2", "venue-img-3"].forEach(function (id) {
+                        var orig = document.getElementById(id);
+                        var clone = docClone.querySelector("#" + id);
+                        if (orig && clone) {
+                            clone.setAttribute("src", orig.src);
+                        }
+                    });
 
                     var clonedEnvScreen = docClone.querySelector("#envelope-screen");
                     if (clonedEnvScreen) {
@@ -1098,19 +1102,24 @@
                     }, 1500);
 
                     if (exportStatusMsg) {
-                        exportStatusMsg.textContent = "✓ ¡Descargado! Súbelo a app.netlify.com/drop";
+                        exportStatusMsg.textContent = "✓ ¡Descargado! Súbelo a tu repositorio «boda» en GitHub.";
                         exportStatusMsg.style.opacity = "1";
                     }
                 });
             }
 
-            window.handleVenueFallback = function (imgEl, title) {
+            window.handleVenuePhotoError = function (imgEl, fallbackUrl, title) {
+                if (imgEl.getAttribute("data-tried-fallback") !== "true") {
+                    imgEl.setAttribute("data-tried-fallback", "true");
+                    imgEl.src = fallbackUrl;
+                    return;
+                }
                 imgEl.onerror = null;
                 var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
                     '<rect width="800" height="500" fill="#ECE4D5"/>' +
                     '<rect x="20" y="20" width="760" height="460" fill="none" stroke="#B89758" stroke-width="1.5"/>' +
                     '<text x="400" y="245" font-family="Georgia, serif" font-size="24" fill="#232220" text-anchor="middle" font-style="italic">' + title + '</text>' +
-                    '<text x="400" y="280" font-family="sans-serif" font-size="13" fill="#6A7B64" text-anchor="middle" letter-spacing="3">EL GALLINERO DE VILLALBA</text>' +
+                    '<text x="400" y="280" font-family="sans-serif" font-size="13" fill="#6A7B64" text-anchor="middle" letter-spacing="3">RESTAURANTE EL GALLINERO</text>' +
                     '</svg>';
                 imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
             };
