@@ -1,219 +1,1276 @@
-<!doctype html public "-//W3C//DTD HTML 4.01 Transitional//EN"
-        "http://www.w3.org/TR/html4/loose.dtd">
-
-<html>
-
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Águeda & Christian — Nuestra Boda | 21 · Agosto · 2027</title>
 
-<title>Postfix Documentation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-<meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
+    <!-- Google Fonts: Pinyon Script, Playfair Display y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#F6F2EA',
+                        ivoryCard: '#FFFCF7',
+                        ivoryDark: '#ECE4D5',
+                        sage: '#6A7B64',
+                        sageDark: '#52604D',
+                        gold: '#B89758',
+                        goldDark: '#92743B',
+                        raspberry: '#8C2D46',
+                        raspberryDark: '#6E2035',
+                        charcoal: '#232220'
+                    },
+                    fontFamily: {
+                        script: ['"Pinyon Script"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           REGLAS GLOBALES STRICT MOBILE-FIRST (CENTRADO Y SIN DESBORDAMIENTO)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background-color: #F6F2EA;
+            color: #232220;
+            background-image: radial-gradient(rgba(184, 151, 88, 0.11) 1px, transparent 0);
+            background-size: 22px 22px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* =========================================================
+           PANTALLA INICIAL DEL SOBRE (.envelope-stage)
+           ========================================================= */
+        .envelope-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100dvh;
+            width: 100%;
+            max-width: 100%;
+            padding: 20px 16px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: #F6F2EA;
+            background-image: radial-gradient(rgba(184, 151, 88, 0.11) 1px, transparent 0);
+            background-size: 22px 22px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            25% { opacity: 0.7; }
+            75% { opacity: 0.5; }
+            100% { transform: translateY(-95px) scale(1.15); opacity: 0; }
+        }
+
+        .gold-particle {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, #D8BA7A 0%, #B89758 100%);
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes sealPulseRing {
+            0% { box-shadow: 0 8px 20px rgba(35, 34, 32, 0.25), 0 0 0 0 rgba(184, 151, 88, 0.55); }
+            70% { box-shadow: 0 10px 24px rgba(35, 34, 32, 0.3), 0 0 0 12px rgba(184, 151, 88, 0); }
+            100% { box-shadow: 0 8px 20px rgba(35, 34, 32, 0.25), 0 0 0 0 rgba(184, 151, 88, 0); }
+        }
+
+        .envelope-wrapper {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            animation: gentleFloat 4.6s ease-in-out infinite;
+        }
+
+        .envelope-card {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 16 / 10.6;
+            margin: 0 auto;
+            background: linear-gradient(155deg, #FAF7F2 0%, #EAE0CE 100%);
+            border-radius: 14px;
+            box-shadow: 0 22px 45px -12px rgba(35, 34, 32, 0.22), 0 6px 18px rgba(184, 151, 88, 0.16);
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.35s ease;
+        }
+
+        .envelope-card::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(184, 151, 88, 0.48);
+            border-radius: 9px;
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        .inner-invitation-card {
+            position: absolute;
+            top: 14px;
+            left: 18px;
+            right: 18px;
+            bottom: 14px;
+            background: #FFFCF7;
+            border: 1px solid #B89758;
+            border-radius: 8px;
+            z-index: 12;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+            pointer-events: none;
+        }
+
+        .env-fold-left {
+            position: absolute;
+            inset: 0;
+            width: 53%;
+            background: #F0E8D9;
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+            border-top-left-radius: 14px;
+            border-bottom-left-radius: 14px;
+            z-index: 16;
+            pointer-events: none;
+        }
+
+        .env-fold-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 53%;
+            background: #EBE1CF;
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+            border-top-right-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 16;
+            pointer-events: none;
+        }
+
+        .env-fold-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 56%;
+            background: linear-gradient(0deg, #E3D6BF 0%, #F3ECE0 100%);
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .env-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 56%;
+            background: linear-gradient(180deg, #FAF7F2 0%, #E4D7C0 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
+            transform-origin: top center;
+            transition: transform 0.5s ease, opacity 0.45s ease;
+            z-index: 25;
+            pointer-events: none;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
+        }
+
+        /* Sello de lacre frambuesa (#8C2D46) centrado exactamente en el vértice */
+        .wax-seal {
+            position: absolute;
+            top: 54%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 28%, #AD3A58 0%, #8C2D46 58%, #6E2035 100%);
+            border: 2.5px solid #B89758;
+            animation: sealPulseRing 2.6s infinite;
+            z-index: 35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+            cursor: pointer;
+        }
+
+        .wax-seal::after {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 252, 247, 0.65);
+            pointer-events: none;
+        }
+
+        .envelope-card.opened .env-flap-top {
+            transform: scaleY(-0.85) translateY(-16px);
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .envelope-card.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+
+        .envelope-card.opened .inner-invitation-card {
+            transform: translateY(-64px);
+        }
+
+        /* =========================================================
+           CONTENEDOR PRINCIPAL DE LA INVITACIÓN (MOBILE-FIRST CENTRADO)
+           ========================================================= */
+        .invitation-shell {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Tipografía fluida para nombres sin cortes en 320px */
+        .couple-script-title {
+            font-family: "Pinyon Script", cursive;
+            font-size: clamp(2.6rem, 11vw, 4.2rem);
+            line-height: 1.08;
+            color: #232220;
+            text-align: center;
+        }
+
+        /* Marco editorial 4:5 perfectamente centrado sin ornamentos salientes que provoquen scroll */
+        .editorial-photo-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        .editorial-photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            margin: 0 auto;
+            border-radius: 9999px 9999px 22px 22px;
+            background-color: #ECE4D5;
+            padding: 8px;
+            box-shadow: 0 18px 36px -12px rgba(35, 34, 32, 0.22);
+        }
+
+        .editorial-photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border: 1.5px solid #B89758;
+            border-radius: 9999px 9999px 26px 26px;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .editorial-photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border: 1px solid rgba(106, 123, 100, 0.45);
+            border-radius: 9999px 9999px 22px 22px;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .fade-section {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .fade-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
-
-<body>
-
-<h1><img src="postfix-logo.jpg" width="203" height="98" alt=""> Postfix Documentation </h1>
-
-<hr>
-
-<table border="0">
-
-<tr> <td width="30%" align="left" valign="top">
-
-<p><strong>General configuration </strong></p>
-
-<ul>
-
-<li> <a href="BASIC_CONFIGURATION_README.html"> Basic configuration
-</a>
-
-<li> <a href="SOHO_README.html"> Small/home office hints and tips </a>
-
-<li> <a href="STANDARD_CONFIGURATION_README.html"> Standard
-configuration examples </a>
-
-<li> <a href="ADDRESS_REWRITING_README.html"> Address rewriting
- </a>
-
-<li> <a href="VIRTUAL_README.html"> Virtual domain hosting </a>
-
-<li> <a href="SASL_README.html"> SASL Authentication </a>
-
-<li> <a href="TLS_README.html"> TLS Encryption and authentication </a>
-
-<li> <a href="FORWARD_SECRECY_README.html"> TLS Forward Secrecy </a>
-
-<li> <a href="IPV6_README.html"> IP Version 6 Support </a>
-
-<li> <a href="IPV6_README.html"> IP Version 6 Support </a>
-
-<li> <a href="SMTPUTF8_README.html"> SMTPUTF8 Support </a>
-
-<li> <a href="COMPATIBILITY_README.html"> Backwards-Compatibility Safety Net</a>
-
-<li> <a href="INSTALL.html"> Installation from source code </a>
-
-</ul>
-
-<p><strong>Problem solving </strong></p>
-
-<ul>
-
-<li> <a href="QSHAPE_README.html"> Bottleneck analysis  </a>
-
-<li> <a href="STRESS_README.html"> Stress-dependent configuration </a>
-
-<li> <a href="TUNING_README.html"> Performance tuning </a>
-
-<li> <a href="DEBUG_README.html"> Debugging strategies  </a>
-
-</ul>
-
-<p><strong>Content inspection </strong></p>
-
-<ul>
-
-<li> <a href="CONTENT_INSPECTION_README.html"> Content inspection
-overview </a>
-
-<li> <a href="BACKSCATTER_README.html"> Stopping backscatter mail
-</a>
-
-<li> <a href="BUILTIN_FILTER_README.html"> Built-in content inspection </a>
-
-</ul>
-
-</td>
-
-<td width="30%" align="left" valign="top">
-
-<ul>
-
-<li> <a href="FILTER_README.html"> After-queue content filter </a>
-
-<li> <a href="SMTPD_PROXY_README.html"> Before-queue content
-filter  </a>
-
-<li> <a href="MILTER_README.html"> Before-queue Milter applications
-</a>
-
-</ul>
-
-<p><strong>SMTP Relay and access control </strong></p>
-
-<ul>
-
-<li> <a href="SMTPD_ACCESS_README.html"> Relay/access control
-overview </a>
-
-<li> <a href="SMTPD_POLICY_README.html"> Access policy delegation
-</a>
-
-<li> <a href="ADDRESS_VERIFICATION_README.html"> Address verification
- </a>
-
-<li> <a href="RESTRICTION_CLASS_README.html">
-Per-client/user/etc. access </a>
-
-<li> <a href="POSTSCREEN_README.html"> SMTP connection triage </a>
-
-<li> <a href="ETRN_README.html"> ETRN Support  </a>
-
-<li> <a href="UUCP_README.html"> LAN connected via UUCP </a>
-
-</ul>
-
-<p><strong> Lookup tables (databases) </strong></p>
-
-<ul>
-
-<li> <a href="DATABASE_README.html"> Lookup table overview </a>
-
-<li> <a href="DB_README.html"> Berkeley DB Howto  </a>
-
-<li> <a href="CDB_README.html"> CDB Howto  </a>
-
-<li> <a href="LDAP_README.html"> LDAP Howto  </a>
-
-<li> <a href="LMDB_README.html"> LMDB Howto  </a>
-
-<li> <a href="MEMCACHE_README.html"> Memcache Howto  </a>
-
-<li> <a href="MYSQL_README.html"> MySQL Howto  </a>
-
-<li> <a href="PCRE_README.html"> PCRE Howto </a>
-
-<li> <a href="PGSQL_README.html"> PostgreSQL Howto  </a>
-
-<li> <a href="SQLITE_README.html"> SQLite Howto  </a>
-
-</ul>
-
-<p><strong> Mailing list support </strong></p>
-
-<ul>
-
-<li> <a href="VERP_README.html"> VERP Support </a>
-
-</ul>
-
-</td>
-
-<td width="30%" align="left" valign="top">
-
-<p><strong> Specific environments </strong></p>
-
-<ul>
-
-<li> <a href="LINUX_README.html"> Linux issues </a>
-
-<li> <a href="NFS_README.html"> NFS issues </a>
-
-</ul>
-
-<p><strong> Other mail delivery agents </strong></p>
-
-<ul>
-
-<li> <a href="MAILDROP_README.html"> Maildrop  </a>
-
-</ul>
-
-<p><strong> Other topics </strong></p>
-
-<ul>
-
-<li> <a href="OVERVIEW.html"> Architecture overview </a>
-
-<li> <a href="postconf.5.html"> All main.cf parameters </a>
-
-<li> <a href="postfix-manuals.html"> All Postfix manual pages </a>
-
-<li> <a href="LOCAL_RECIPIENT_README.html"> Rejecting Unknown Local
-Recipients </a>
-
-<li> <a href="ADDRESS_CLASS_README.html"> Address Classes </a>
-
-<li> <a href="CONNECTION_CACHE_README.html"> Connection cache howto </a>
-
-<li> <a href="DSN_README.html"> Postfix DSN support </a>
-
-<li> <a href="PACKAGE_README.html"> Guidelines for Package Builders
-</a>
-
-<li> <a href="SCHEDULER_README.html"> Queue Scheduler </a>
-
-<li> <a href="XCLIENT_README.html"> XCLIENT Command </a>
-
-<li> <a href="XFORWARD_README.html"> XFORWARD Command </a>
-
-</ul>
-
-</td>
-
-</table>
-
+<body class="font-sans antialiased selection:bg-gold selection:text-white">
+
+    <!-- =====================================================================
+         PANTALLA INICIAL: SOBRE DE APERTURA (.envelope-stage)
+         ===================================================================== -->
+    <section id="envelope-screen" class="envelope-stage">
+        <div id="gold-particles-layer" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+        <!-- Cabecera botánica minimalista -->
+        <div class="relative z-10 w-full max-w-[380px] mx-auto mb-5 text-center">
+            <svg class="w-40 h-11 mx-auto mb-1.5" viewBox="0 0 180 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M82 32 C60 29, 36 21, 14 11" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M98 32 C120 29, 144 21, 166 11" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M62 27 C54 20, 45 20, 40 25 C46 28, 55 29, 62 27 Z" stroke="#6A7B64" stroke-width="1"/>
+                <path d="M38 19 C30 12, 21 12, 16 17 C22 20, 31 21, 38 19 Z" stroke="#6A7B64" stroke-width="1"/>
+                <path d="M118 27 C126 20, 135 20, 140 25 C134 28, 125 29, 118 27 Z" stroke="#6A7B64" stroke-width="1"/>
+                <path d="M142 19 C150 12, 159 12, 164 17 C158 20, 149 21, 142 19 Z" stroke="#6A7B64" stroke-width="1"/>
+                <g transform="translate(90, 25)" stroke="#B89758" stroke-width="1.1">
+                    <path d="M0 -9 C3.5 -9, 4.5 -3.5, 0 0 C-4.5 -3.5, -3.5 -9, 0 -9 Z"/>
+                    <path d="M0 -9 C3.5 -9, 4.5 -3.5, 0 0 C-4.5 -3.5, -3.5 -9, 0 -9 Z" transform="rotate(72)"/>
+                    <path d="M0 -9 C3.5 -9, 4.5 -3.5, 0 0 C-4.5 -3.5, -3.5 -9, 0 -9 Z" transform="rotate(144)"/>
+                    <path d="M0 -9 C3.5 -9, 4.5 -3.5, 0 0 C-4.5 -3.5, -3.5 -9, 0 -9 Z" transform="rotate(216)"/>
+                    <path d="M0 -9 C3.5 -9, 4.5 -3.5, 0 0 C-4.5 -3.5, -3.5 -9, 0 -9 Z" transform="rotate(288)"/>
+                    <circle cx="0" cy="0" r="1.6" fill="#B89758"/>
+                </g>
+            </svg>
+            <p class="text-[11px] uppercase tracking-[0.32em] text-sage font-semibold">Invitación de Boda</p>
+            <h2 class="couple-script-title mt-1">Águeda & Christian</h2>
+            <p class="font-serif italic text-base text-goldDark tracking-[0.2em] mt-0.5">21 de agosto de 2027</p>
+        </div>
+
+        <!-- Sobre Centrado -->
+        <div class="relative z-10 envelope-wrapper my-2">
+            <div id="wedding-envelope-box" class="envelope-card" role="button" tabindex="0" aria-label="Toca para abrir la invitación">
+                <div class="inner-invitation-card">
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-goldDark font-semibold">Nos Casamos</span>
+                    <p class="font-script text-3xl text-charcoal my-1">Águeda & Christian</p>
+                    <span class="font-serif italic text-xs text-sage">El Gallinero de Villalba</span>
+                </div>
+
+                <div class="env-fold-left"></div>
+                <div class="env-fold-right"></div>
+                <div class="env-fold-bottom"></div>
+                <div class="env-flap-top"></div>
+
+                <!-- Sello de Lacre Frambuesa (#8C2D46) con iniciales 'A & C' -->
+                <button type="button" id="wax-seal-trigger" class="wax-seal" aria-label="Sello de lacre A y C">
+                    <span class="font-serif font-semibold text-ivoryCard text-lg tracking-wider">A & C</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Botón de apertura -->
+        <div class="relative z-10 mt-7 w-full max-w-[380px] mx-auto flex flex-col items-center">
+            <button type="button" id="btn-open-envelope" class="w-full max-w-[290px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-raspberry hover:bg-raspberryDark text-white text-xs uppercase tracking-[0.18em] font-semibold shadow-md transition-all active:scale-95">
+                <i class="fa-regular fa-envelope-open"></i>
+                <span>Toca para abrir la invitación</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         INVITACIÓN COMPLETA CENTRADA (max-width: 540px)
+         ===================================================================== -->
+    <main id="invitation-content" class="hidden opacity-0 transition-opacity duration-700 pb-12">
+        <div class="invitation-shell space-y-8">
+
+            <!-- 1. CABECERA BOTÁNICA + NOMBRES + FECHA + MARCO EDITORIAL -->
+            <header class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-8 sm:py-10 shadow-sm border border-gold/30 text-center">
+                <!-- Ilustración Botánica Minimalista Fine-Line -->
+                <svg class="w-64 sm:w-80 h-auto mx-auto mb-3" viewBox="0 0 380 105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M182 82 C136 78, 86 58, 28 24" stroke="#6A7B64" stroke-width="1.15" stroke-linecap="round"/>
+                    <path d="M198 82 C244 78, 294 58, 352 24" stroke="#6A7B64" stroke-width="1.15" stroke-linecap="round"/>
+                    <path d="M148 74 C128 86, 102 90, 74 86" stroke="#B89758" stroke-width="0.95" stroke-linecap="round"/>
+                    <path d="M232 74 C252 86, 278 90, 306 86" stroke="#B89758" stroke-width="0.95" stroke-linecap="round"/>
+
+                    <path d="M148 68 C137 58, 123 58, 117 64 C125 69, 138 71, 148 68 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M126 74 C118 82, 106 84, 99 80 C107 75, 118 73, 126 74 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M112 56 C101 45, 87 45, 81 51 C89 56, 102 58, 112 56 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M90 61 C81 69, 69 70, 62 66 C70 61, 81 59, 90 61 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M76 41 C66 31, 52 31, 46 37 C54 42, 67 43, 76 41 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M52 31 C44 23, 33 23, 28 28 C35 32, 45 33, 52 31 Z" stroke="#6A7B64" stroke-width="1"/>
+
+                    <path d="M232 68 C243 58, 257 58, 263 64 C255 69, 242 71, 232 68 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M254 74 C262 82, 274 84, 281 80 C273 75, 262 73, 254 74 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M268 56 C279 45, 293 45, 299 51 C291 56, 278 58, 268 56 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M290 61 C299 69, 311 70, 318 66 C310 61, 299 59, 290 61 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M304 41 C314 31, 328 31, 334 37 C326 42, 313 43, 304 41 Z" stroke="#6A7B64" stroke-width="1"/>
+                    <path d="M328 31 C336 23, 347 23, 352 28 C345 32, 335 33, 328 31 Z" stroke="#6A7B64" stroke-width="1"/>
+
+                    <circle cx="96" cy="87" r="1.6" fill="#B89758"/>
+                    <circle cx="74" cy="86" r="1.4" fill="#B89758"/>
+                    <circle cx="284" cy="87" r="1.6" fill="#B89758"/>
+                    <circle cx="306" cy="86" r="1.4" fill="#B89758"/>
+
+                    <g transform="translate(190, 56)" stroke="#B89758" stroke-width="1.15">
+                        <path d="M0 -20 C7 -20, 10 -9, 0 0 C-10 -9, -7 -20, 0 -20 Z"/>
+                        <path d="M0 -20 C7 -20, 10 -9, 0 0 C-10 -9, -7 -20, 0 -20 Z" transform="rotate(72)"/>
+                        <path d="M0 -20 C7 -20, 10 -9, 0 0 C-10 -9, -7 -20, 0 -20 Z" transform="rotate(144)"/>
+                        <path d="M0 -20 C7 -20, 10 -9, 0 0 C-10 -9, -7 -20, 0 -20 Z" transform="rotate(216)"/>
+                        <path d="M0 -20 C7 -20, 10 -9, 0 0 C-10 -9, -7 -20, 0 -20 Z" transform="rotate(288)"/>
+                        <circle cx="0" cy="0" r="2.2" fill="#FFFCF7" stroke="#B89758" stroke-width="1.1"/>
+                    </g>
+                </svg>
+
+                <p class="text-[11px] uppercase tracking-[0.34em] text-sage font-semibold mb-1.5">Nos Casamos</p>
+                <h1 class="couple-script-title py-1">Águeda & Christian</h1>
+
+                <div class="flex items-center justify-center gap-3 my-3">
+                    <span class="h-[1px] w-10 bg-gold"></span>
+                    <p class="font-serif italic text-lg sm:text-xl tracking-[0.14em] text-goldDark font-medium">21 de agosto de 2027</p>
+                    <span class="h-[1px] w-10 bg-gold"></span>
+                </div>
+
+                <!-- 2. MARCO EDITORIAL CENTRADO (4:5, max-width: 340px) -->
+                <div class="mt-6 mb-5">
+                    <div class="editorial-photo-wrap">
+                        <!-- Adornos botánicos contenidos dentro del marco seguro -->
+                        <svg class="absolute top-1 left-1 w-14 h-14 z-20 pointer-events-none" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M64 14 C40 20, 22 38, 14 64" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M48 20 C41 14, 33 15, 29 20 C35 23, 42 23, 48 20 Z" stroke="#6A7B64" stroke-width="1"/>
+                            <path d="M32 34 C24 29, 17 31, 14 37 C20 39, 27 38, 32 34 Z" stroke="#6A7B64" stroke-width="1"/>
+                            <circle cx="52" cy="17" r="3" stroke="#B89758" stroke-width="1"/>
+                        </svg>
+
+                        <div class="editorial-photo-frame">
+                            <img 
+                                id="couple-portrait-img"
+                                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" 
+                                alt="Águeda y Christian" 
+                                style="object-fit: cover; object-position: center 22%;"
+                                class="w-full h-full rounded-t-full rounded-b-xl bg-ivory"
+                            >
+                        </div>
+
+                        <svg class="absolute bottom-1 right-1 w-14 h-14 z-20 pointer-events-none" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16 66 C40 60, 58 42, 66 16" stroke="#6A7B64" stroke-width="1.1" stroke-linecap="round"/>
+                            <path d="M32 60 C39 66, 47 65, 51 60 C45 57, 38 57, 32 60 Z" stroke="#6A7B64" stroke-width="1"/>
+                            <path d="M48 46 C56 51, 63 49, 66 43 C60 41, 53 42, 48 46 Z" stroke="#6A7B64" stroke-width="1"/>
+                            <circle cx="28" cy="63" r="3" stroke="#B89758" stroke-width="1"/>
+                        </svg>
+                    </div>
+
+                    <!-- Panel discreto para subir foto y exportar index.html (se oculta automáticamente en el archivo exportado) -->
+                    <div id="photo-customizer-panel" class="mt-6 w-full bg-ivory/90 rounded-2xl p-4 border border-gold/40 text-center">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] uppercase tracking-wider font-semibold text-goldDark">
+                                <i class="fa-solid fa-camera mr-1"></i> Personalizar foto
+                            </span>
+                            <button type="button" id="btn-guest-preview" class="text-[11px] font-medium text-charcoal/65 hover:text-charcoal underline">
+                                Vista invitado
+                            </button>
+                        </div>
+                        <p class="text-xs text-charcoal/75 leading-relaxed mb-3">
+                            Sube vuestra foto para incrustarla en el código y descarga el <strong>index.html</strong> listo para Netlify Drop.
+                        </p>
+                        <div class="flex flex-col gap-2">
+                            <label for="upload-couple-photo" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ivoryCard hover:bg-ivoryDark border border-gold/45 text-xs font-semibold text-charcoal cursor-pointer transition-colors">
+                                <i class="fa-solid fa-image text-goldDark"></i>
+                                <span id="upload-photo-label">Elegir vuestra foto</span>
+                            </label>
+                            <input type="file" id="upload-couple-photo" accept="image/*" class="hidden">
+
+                            <button type="button" id="btn-export-html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage hover:bg-sageDark text-white text-xs font-semibold transition-colors shadow-sm">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Descargar index.html listo</span>
+                            </button>
+                        </div>
+                        <p id="export-status-msg" class="text-[11px] text-sage font-medium mt-2 min-h-[1rem] opacity-0 transition-opacity"></p>
+                    </div>
+                </div>
+
+                <p class="font-serif italic text-lg sm:text-xl text-charcoal/90 leading-relaxed mt-3">
+                    «Nos hace una ilusión inmensa invitaros a celebrar el día en que uniremos nuestras vidas para siempre.»
+                </p>
+            </header>
+
+            <!-- 3. CUENTA ATRÁS EN TIEMPO REAL (4 COLUMNAS CENTRADAS PARA 320px-430px) -->
+            <section class="bg-ivoryCard rounded-3xl px-4 py-8 sm:px-7 shadow-sm border border-gold/30 text-center fade-section">
+                <span class="font-script text-3xl text-goldDark block">Cada segundo cuenta</span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal">Cuenta Atrás</h2>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-sage font-semibold mt-1 mb-6">21 de agosto de 2027 · 18:00 h</p>
+
+                <div class="grid grid-cols-4 gap-2 w-full">
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/30 text-center">
+                        <span id="timer-days" class="block font-serif font-bold text-2xl sm:text-4xl text-goldDark leading-none">000</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal/70 mt-1.5 block">Días</span>
+                    </div>
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/30 text-center">
+                        <span id="timer-hours" class="block font-serif font-bold text-2xl sm:text-4xl text-charcoal leading-none">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal/70 mt-1.5 block">Horas</span>
+                    </div>
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/30 text-center">
+                        <span id="timer-minutes" class="block font-serif font-bold text-2xl sm:text-4xl text-charcoal leading-none">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal/70 mt-1.5 block">Min</span>
+                    </div>
+                    <div class="bg-ivory rounded-2xl py-3 px-1 border border-gold/30 text-center">
+                        <span id="timer-seconds" class="block font-serif font-bold text-2xl sm:text-4xl text-sage leading-none">00</span>
+                        <span class="text-[10px] uppercase tracking-wider text-charcoal/70 mt-1.5 block">Seg</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. LUGAR DE CELEBRACIÓN: EL GALLINERO DE VILLALBA -->
+            <section id="lugar" class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-7 shadow-sm border border-gold/30 text-center fade-section">
+                <span class="font-script text-3xl text-goldDark block">El escenario de nuestro día</span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal">El Gallinero de Villalba</h2>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-sage font-semibold mt-1">Collado Villalba · Sierra de Guadarrama, Madrid</p>
+                <p class="text-sm text-charcoal/75 mt-3 leading-relaxed font-light">
+                    Enclavado en plena Sierra de Guadarrama, rodeado de jardines, árboles centenarios y rincones llenos de encanto donde celebraremos la ceremonia, el cóctel y el banquete.
+                </p>
+
+                <!-- Galería fotográfica responsiva en una columna limpia en móvil -->
+                <div class="space-y-3 my-6">
+                    <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-52 bg-ivoryDark">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" 
+                            alt="Jardines de ceremonia al aire libre"
+                            class="w-full h-full object-cover"
+                            onerror="handleVenueFallback(this, 'Jardines de Ceremonia al Aire Libre')"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+                        <p class="absolute bottom-3 left-4 right-4 text-left font-serif italic text-base text-white">Jardines de ceremonia al aire libre</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-36 bg-ivoryDark">
+                            <img 
+                                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=700&q=80" 
+                                alt="Terrazas al atardecer"
+                                class="w-full h-full object-cover"
+                                onerror="handleVenueFallback(this, 'Terrazas al Atardecer')"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+                            <p class="absolute bottom-2.5 left-3 right-3 text-left font-serif italic text-xs sm:text-sm text-white">Terrazas iluminadas</p>
+                        </div>
+
+                        <div class="relative overflow-hidden rounded-2xl border border-gold/30 h-36 bg-ivoryDark">
+                            <img 
+                                src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=700&q=80" 
+                                alt="Banquete en la sierra"
+                                class="w-full h-full object-cover"
+                                onerror="handleVenueFallback(this, 'Banquete en la Sierra')"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+                            <p class="absolute bottom-2.5 left-3 right-3 text-left font-serif italic text-xs sm:text-sm text-white">Banquete en la sierra</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dirección y botón directo a Google Maps -->
+                <div class="bg-ivory rounded-2xl p-4 border border-gold/25 text-center space-y-3">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-sage font-semibold">Sábado, 21 de agosto de 2027 · 18:00 h</p>
+                        <p class="font-serif text-lg font-semibold text-charcoal mt-0.5">El Gallinero de Villalba</p>
+                        <p class="text-xs text-charcoal/75 mt-0.5">Carretera de Moralzarzal, Km 1.5, Collado Villalba, Madrid</p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=El+Gallinero+de+Villalba+Carretera+de+Moralzarzal+Km+1.5+Collado+Villalba+Madrid" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-sage hover:bg-sageDark text-white text-xs uppercase tracking-widest font-semibold transition-colors shadow-sm">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Cómo llegar (Google Maps)</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 5. NUESTRA HISTORIA Y PROGRAMA DEL DÍA -->
+            <section id="historia" class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-7 shadow-sm border border-gold/30 text-center fade-section">
+                <span class="font-script text-3xl text-goldDark block">Cómo empezó todo</span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mb-4">Nuestra Historia</h2>
+                
+                <div class="space-y-3.5 text-sm text-charcoal/80 leading-relaxed font-light">
+                    <p>
+                        Lo nuestro comenzó sin previo aviso, entre risas interminables, miradas cómplices y esa certeza tranquila de haber encontrado nuestro hogar el uno en el otro.
+                    </p>
+                    <p>
+                        Desde entonces hemos sumado viajes improvisados, domingos sin prisa y proyectos compartidos. Hoy damos el paso más bonito de nuestras vidas rodeados de quienes habéis formado parte de este camino.
+                    </p>
+                </div>
+
+                <div class="my-7 flex items-center justify-center gap-3 text-goldDark">
+                    <span class="h-[1px] w-12 bg-gold/60"></span>
+                    <i class="fa-solid fa-heart text-xs text-raspberry"></i>
+                    <span class="h-[1px] w-12 bg-gold/60"></span>
+                </div>
+
+                <!-- Programa del Día con línea temporal alineada -->
+                <span class="font-script text-3xl text-goldDark block">Paso a paso</span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-charcoal mb-6">Programa del Día</h3>
+
+                <div class="relative text-left space-y-4 pl-11 before:content-[''] before:absolute before:top-3 before:bottom-3 before:left-[17px] before:w-[1.5px] before:bg-gold/55">
+                    
+                    <!-- 18:00 Ceremonia al aire libre -->
+                    <div class="relative bg-ivory rounded-2xl p-4 border border-gold/25">
+                        <div class="absolute -left-11 top-3.5 w-9 h-9 rounded-full bg-ivoryCard border border-gold flex items-center justify-center text-raspberry shadow-sm">
+                            <i class="fa-solid fa-heart text-xs"></i>
+                        </div>
+                        <span class="font-serif italic font-semibold text-base text-goldDark">18:00 h</span>
+                        <h4 class="font-serif text-lg font-semibold text-charcoal">Ceremonia al aire libre</h4>
+                        <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">Nos encontramos en los jardines para dar comienzo al momento más emotivo de la tarde.</p>
+                    </div>
+
+                    <!-- 19:15 Cóctel en los jardines -->
+                    <div class="relative bg-ivory rounded-2xl p-4 border border-gold/25">
+                        <div class="absolute -left-11 top-3.5 w-9 h-9 rounded-full bg-ivoryCard border border-gold flex items-center justify-center text-goldDark shadow-sm">
+                            <i class="fa-solid fa-champagne-glasses text-xs"></i>
+                        </div>
+                        <span class="font-serif italic font-semibold text-base text-goldDark">19:15 h</span>
+                        <h4 class="font-serif text-lg font-semibold text-charcoal">Cóctel en los jardines</h4>
+                        <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">Brindis al atardecer, música y bocados especiales en plena naturaleza.</p>
+                    </div>
+
+                    <!-- 21:00 Banquete -->
+                    <div class="relative bg-ivory rounded-2xl p-4 border border-gold/25">
+                        <div class="absolute -left-11 top-3.5 w-9 h-9 rounded-full bg-ivoryCard border border-gold flex items-center justify-center text-goldDark shadow-sm">
+                            <i class="fa-solid fa-utensils text-xs"></i>
+                        </div>
+                        <span class="font-serif italic font-semibold text-base text-goldDark">21:00 h</span>
+                        <h4 class="font-serif text-lg font-semibold text-charcoal">Banquete</h4>
+                        <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">Cena especial bajo las luces, sorpresas y muchas ganas de brindar juntos.</p>
+                    </div>
+
+                    <!-- 23:30 Fiesta y barra libre -->
+                    <div class="relative bg-ivory rounded-2xl p-4 border border-gold/25">
+                        <div class="absolute -left-11 top-3.5 w-9 h-9 rounded-full bg-ivoryCard border border-gold flex items-center justify-center text-goldDark shadow-sm">
+                            <i class="fa-solid fa-music text-xs"></i>
+                        </div>
+                        <span class="font-serif italic font-semibold text-base text-goldDark">23:30 h</span>
+                        <h4 class="font-serif text-lg font-semibold text-charcoal">Fiesta y barra libre</h4>
+                        <p class="text-xs text-charcoal/75 mt-1 leading-relaxed">Primer baile y música hasta que el cuerpo aguante.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 6. INFORMACIÓN ÚTIL (SIN AUTOBÚS, CON HOTEL 10% DTO.) -->
+            <section id="informacion" class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-7 shadow-sm border border-gold/30 text-center fade-section">
+                <span class="font-script text-3xl text-goldDark block">Detalles prácticos</span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mb-6">Información Útil</h2>
+
+                <div class="space-y-4">
+                    <!-- Tarjeta 1: Etiqueta -->
+                    <div class="bg-ivory rounded-2xl p-5 border border-gold/25 text-center">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-ivoryCard border border-gold/40 flex items-center justify-center text-goldDark mb-3">
+                            <i class="fa-solid fa-user-tie text-base"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-charcoal">Etiqueta</h3>
+                        <p class="text-[11px] uppercase tracking-widest text-sage font-semibold mt-0.5 mb-2">Elegante / Cóctel</p>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed font-light">
+                            La ceremonia y el cóctel serán en zonas ajardinadas; recomendamos calzado cómodo para césped y una prenda ligera para el fresco de la sierra por la noche.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 2: Parking privado gratuito -->
+                    <div class="bg-ivory rounded-2xl p-5 border border-gold/25 text-center">
+                        <div class="w-11 h-11 mx-auto rounded-full bg-ivoryCard border border-gold/40 flex items-center justify-center text-goldDark mb-3">
+                            <i class="fa-solid fa-square-parking text-base"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-charcoal">Parking privado gratuito</h3>
+                        <p class="text-[11px] uppercase tracking-widest text-sage font-semibold mt-0.5 mb-2">En la propia finca</p>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed font-light">
+                            El Gallinero de Villalba cuenta con amplio aparcamiento privado y gratuito dentro del recinto para todos los invitados.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 3: Alojamiento con 10% de descuento exclusivo -->
+                    <div class="bg-ivory rounded-2xl p-5 border-2 border-gold/60 text-center">
+                        <span class="inline-block px-3 py-0.5 rounded-full bg-raspberry text-white text-[10px] uppercase tracking-widest font-semibold mb-2.5">
+                            Exclusivo Invitados
+                        </span>
+                        <div class="w-11 h-11 mx-auto rounded-full bg-ivoryCard border border-gold/40 flex items-center justify-center text-raspberry mb-2.5">
+                            <i class="fa-solid fa-hotel text-base"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-semibold text-charcoal">Alojamiento con 10% de descuento</h3>
+                        <p class="text-[11px] uppercase tracking-widest text-sage font-semibold mt-0.5 mb-2">Hotel concertado cercano</p>
+                        <p class="text-xs sm:text-sm text-charcoal/75 leading-relaxed font-light">
+                            Disponemos de un <strong>10% de descuento exclusivo</strong> en un hotel cercano a la finca. Márcalo en el formulario de confirmación para enviarte los datos de reserva.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. CONFIRMACIÓN DE ASISTENCIA (RSVP) SIN ACOMPAÑANTES -->
+            <section id="rsvp" class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-7 shadow-sm border border-gold/30 fade-section">
+                <div class="text-center mb-6">
+                    <span class="font-script text-3xl text-goldDark block">Nos encantará verte</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl text-charcoal">Confirmación de Asistencia</h2>
+                    <p class="text-xs sm:text-sm text-charcoal/70 mt-1.5">
+                        Completa tus datos y envíanos tu respuesta directa por correo.
+                    </p>
+                </div>
+
+                <form id="rsvp-form" class="space-y-4 text-left">
+                    <div>
+                        <label for="guest-name" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">
+                            Nombre y apellidos *
+                        </label>
+                        <input type="text" id="guest-name" required placeholder="Ej. Laura Martínez Gómez"
+                               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:border-gold focus:bg-white focus:outline-none transition-colors text-sm">
+                    </div>
+
+                    <!-- Asistencia -->
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                            Asistencia *
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="Sí, allí estaremos" class="peer sr-only" checked>
+                                <div class="p-3.5 rounded-xl border border-gold/35 bg-ivory peer-checked:bg-sage peer-checked:text-white peer-checked:border-sage text-center text-xs sm:text-sm font-medium transition-all">
+                                    <i class="fa-solid fa-heart mr-1.5"></i> Sí, allí estaremos
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="No podré asistir" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border border-gold/35 bg-ivory peer-checked:bg-charcoal peer-checked:text-white peer-checked:border-charcoal text-center text-xs sm:text-sm font-medium transition-all">
+                                    <i class="fa-regular fa-face-sad-tear mr-1.5"></i> No podré asistir
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Reserva de Hotel con 10% de descuento -->
+                    <div id="hotel-field-group">
+                        <label class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                            Reserva de Hotel con 10% de descuento *
+                        </label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="hotel_option" value="Sí, me interesa" class="peer sr-only">
+                                <div class="p-3.5 rounded-xl border border-gold/35 bg-ivory peer-checked:bg-raspberry peer-checked:text-white peer-checked:border-raspberry text-center text-xs sm:text-sm font-medium transition-all">
+                                    <i class="fa-solid fa-hotel mr-1.5"></i> Sí, me interesa
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="hotel_option" value="No lo necesito" class="peer sr-only" checked>
+                                <div class="p-3.5 rounded-xl border border-gold/35 bg-ivory peer-checked:bg-sage peer-checked:text-white peer-checked:border-sage text-center text-xs sm:text-sm font-medium transition-all">
+                                    <i class="fa-solid fa-house mr-1.5"></i> No lo necesito
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Alergias o intolerancias -->
+                    <div id="allergies-field-group">
+                        <label for="guest-allergies" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">
+                            Alergias o intolerancias
+                        </label>
+                        <input type="text" id="guest-allergies" placeholder="Ej. Sin gluten, vegetariano, frutos secos, ninguna..."
+                               class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:border-gold focus:bg-white focus:outline-none transition-colors text-sm">
+                    </div>
+
+                    <!-- Mensaje o canción para los novios -->
+                    <div>
+                        <label for="guest-song" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">
+                            Mensaje o canción para los novios
+                        </label>
+                        <textarea id="guest-song" rows="3" placeholder="Dinos qué canción no puede faltar en la pista o déjanos unas palabras..."
+                                  class="w-full px-4 py-3 rounded-xl bg-ivory border border-gold/35 focus:border-gold focus:bg-white focus:outline-none transition-colors text-sm"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gold hover:bg-goldDark text-white font-semibold text-xs uppercase tracking-[0.18em] shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-paper-plane"></i>
+                        <span>Confirmar y enviar correo</span>
+                    </button>
+                </form>
+
+                <!-- Resumen copiable post-envío -->
+                <div id="rsvp-confirmation-card" class="hidden mt-4 p-5 rounded-2xl bg-sage/10 border border-sage/35 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-full bg-sage text-white flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-check text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-xl font-semibold text-charcoal">¡Respuesta Lista!</h3>
+                            <p class="text-[11px] text-charcoal/75 break-all">Para: <span class="font-semibold text-goldDark">christianchornetherranz1@gmail.com</span></p>
+                        </div>
+                    </div>
+
+                    <div id="rsvp-formatted-preview" class="bg-ivoryCard rounded-xl p-3.5 border border-gold/25 text-xs text-charcoal/85 whitespace-pre-line leading-relaxed my-3"></div>
+
+                    <div class="flex flex-col gap-2">
+                        <button type="button" id="btn-copy-confirmation" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-charcoal hover:bg-goldDark text-white text-xs font-semibold uppercase tracking-wider transition-colors">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copy-confirmation-label">Copiar resumen</span>
+                        </button>
+                        <button type="button" id="btn-edit-rsvp" class="w-full text-center text-xs uppercase tracking-widest text-goldDark font-semibold underline py-1.5">
+                            Editar respuesta
+                        </button>
+                    </div>
+                    <p id="confirmation-copied-msg" class="text-xs text-sage font-semibold mt-2 text-center min-h-[1rem] opacity-0 transition-opacity">
+                        <i class="fa-solid fa-circle-check mr-1"></i> ¡Resumen copiado! Puedes pegarlo en webmail o WhatsApp.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 8. NUESTRO GRAN VIAJE (AL FINAL DEL TODO, TONO CÁLIDO Y EMOTIVO) -->
+            <section id="gran-viaje" class="bg-ivoryCard rounded-3xl px-5 py-8 sm:px-7 shadow-sm border border-gold/30 text-center fade-section">
+                <div class="w-11 h-11 mx-auto rounded-full bg-ivory text-raspberry border border-gold/35 flex items-center justify-center mb-3">
+                    <i class="fa-solid fa-heart text-base"></i>
+                </div>
+
+                <span class="font-script text-3xl text-goldDark block">Con todo nuestro cariño</span>
+                <h2 class="font-serif text-2xl sm:text-3xl text-charcoal mb-3">Nuestro Gran Viaje</h2>
+
+                <p class="font-serif italic text-base sm:text-lg text-charcoal/85 leading-relaxed mb-5">
+                    Vuestra presencia en este día tan especial es el mejor regalo que podríamos imaginar. Si además queréis ayudarnos a hacer realidad nuestra luna de miel, os dejamos por aquí nuestro número de cuenta:
+                </p>
+
+                <div class="bg-ivory rounded-2xl p-4 border border-gold/30 text-center space-y-3">
+                    <span class="block font-mono text-sm sm:text-base font-semibold tracking-wider text-charcoal select-all">
+                        ES13 2425 2788 8987 6
+                    </span>
+                    <button type="button" id="btn-copy-iban" class="w-full max-w-[230px] mx-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-ivoryCard hover:bg-sage hover:text-white text-charcoal border border-gold/40 text-xs font-semibold tracking-wide transition-all active:scale-95">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copy-iban-label">Copiar número de cuenta</span>
+                    </button>
+                    <p id="iban-copied-msg" class="text-xs text-sage font-medium min-h-[1rem] opacity-0 transition-opacity duration-300">
+                        <i class="fa-solid fa-heart text-raspberry mr-1"></i> ¡Copiado! Muchísimas gracias de corazón.
+                    </p>
+                </div>
+            </section>
+
+            <!-- 9. PIE DE PÁGINA CON MONOGRAMA Y BOTÓN PARA VOLVER A CERRAR EL SOBRE -->
+            <footer class="text-center pt-4 pb-6 px-2 text-charcoal/75">
+                <div class="w-14 h-14 mx-auto mb-2.5 rounded-full border border-gold/55 bg-ivoryCard flex items-center justify-center shadow-sm">
+                    <span class="font-serif font-semibold text-lg text-goldDark tracking-wider">A & C</span>
+                </div>
+                <p class="font-script text-4xl text-charcoal mb-0.5">Águeda & Christian</p>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-sage mb-5">21 de agosto de 2027 · El Gallinero de Villalba</p>
+
+                <button type="button" id="btn-reopen-envelope" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ivoryCard hover:bg-ivoryDark border border-gold/40 text-xs uppercase tracking-widest text-charcoal/80 transition-colors shadow-sm">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>Volver a cerrar el sobre</span>
+                </button>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         JAVASCRIPT AUTOCONTENIDO (SOBRE, EXPORTADOR CON FOTO, TIMER, RSVP)
+         ===================================================================== -->
+    <script>
+        (function () {
+            "use strict";
+
+            var TARGET_EMAIL = "christianchornetherranz1@gmail.com";
+            var WEDDING_DATE_MS = new Date(2027, 7, 21, 18, 0, 0).getTime(); // 21 agosto 2027, 18:00
+            var CLEAN_IBAN = "ES132425278889876";
+
+            // 1. PARTÍCULAS DORADAS SUTILES
+            var particlesLayer = document.getElementById("gold-particles-layer");
+            if (particlesLayer) {
+                for (var i = 0; i < 18; i++) {
+                    var dot = document.createElement("span");
+                    dot.className = "gold-particle";
+                    var size = (Math.random() * 3.5 + 2).toFixed(1) + "px";
+                    dot.style.width = size;
+                    dot.style.height = size;
+                    dot.style.left = (Math.random() * 94 + 3).toFixed(1) + "%";
+                    dot.style.top = (Math.random() * 94 + 3).toFixed(1) + "%";
+                    dot.style.animationDuration = (Math.random() * 5 + 6).toFixed(1) + "s";
+                    dot.style.animationDelay = (Math.random() * 4).toFixed(1) + "s";
+                    particlesLayer.appendChild(dot);
+                }
+            }
+
+            // 2. APERTURA Y CIERRE DEL SOBRE
+            var envelopeScreen = document.getElementById("envelope-screen");
+            var envelopeBox = document.getElementById("wedding-envelope-box");
+            var waxSealTrigger = document.getElementById("wax-seal-trigger");
+            var btnOpenEnvelope = document.getElementById("btn-open-envelope");
+            var btnReopenEnvelope = document.getElementById("btn-reopen-envelope");
+            var invitationContent = document.getElementById("invitation-content");
+
+            var isOpening = false;
+
+            function openEnvelope() {
+                if (isOpening) return;
+                isOpening = true;
+
+                envelopeBox.classList.add("opened");
+
+                setTimeout(function () {
+                    envelopeScreen.style.opacity = "0";
+                    invitationContent.classList.remove("hidden");
+
+                    setTimeout(function () {
+                        envelopeScreen.style.display = "none";
+                        invitationContent.style.opacity = "1";
+                        window.scrollTo(0, 0);
+                        revealVisibleSections();
+                        isOpening = false;
+                    }, 480);
+                }, 380);
+            }
+
+            function closeEnvelope() {
+                envelopeBox.classList.remove("opened");
+                invitationContent.style.opacity = "0";
+
+                setTimeout(function () {
+                    invitationContent.classList.add("hidden");
+                    envelopeScreen.style.display = "flex";
+                    void envelopeScreen.offsetWidth;
+                    envelopeScreen.style.opacity = "1";
+                    window.scrollTo(0, 0);
+                }, 380);
+            }
+
+            if (envelopeBox) {
+                envelopeBox.addEventListener("click", openEnvelope);
+                envelopeBox.addEventListener("keydown", function (e) {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openEnvelope();
+                    }
+                });
+            }
+
+            if (waxSealTrigger) {
+                waxSealTrigger.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    openEnvelope();
+                });
+            }
+
+            if (btnOpenEnvelope) {
+                btnOpenEnvelope.addEventListener("click", openEnvelope);
+            }
+
+            if (btnReopenEnvelope) {
+                btnReopenEnvelope.addEventListener("click", closeEnvelope);
+            }
+
+            // 3. PERSONALIZAR FOTO Y EXPORTAR INDEX.HTML LISTO PARA NETLIFY DROP
+            var uploadInput = document.getElementById("upload-couple-photo");
+            var uploadLabel = document.getElementById("upload-photo-label");
+            var coupleImg = document.getElementById("couple-portrait-img");
+            var customizerPanel = document.getElementById("photo-customizer-panel");
+            var btnGuestPreview = document.getElementById("btn-guest-preview");
+            var btnExportHtml = document.getElementById("btn-export-html");
+            var exportStatusMsg = document.getElementById("export-status-msg");
+
+            if (document.documentElement.getAttribute("data-exported-guest") === "true" && customizerPanel) {
+                customizerPanel.remove();
+            }
+
+            function processImageToBase64(file, callback) {
+                var reader = new FileReader();
+                reader.onload = function (event) {
+                    var img = new Image();
+                    img.onload = function () {
+                        var maxDimension = 1100;
+                        var width = img.width;
+                        var height = img.height;
+
+                        if (width > maxDimension || height > maxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * maxDimension) / width);
+                                width = maxDimension;
+                            } else {
+                                width = Math.round((width * maxDimension) / height);
+                                height = maxDimension;
+                            }
+                        }
+
+                        var canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        var ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+                        callback(canvas.toDataURL("image/jpeg", 0.88));
+                    };
+                    img.onerror = function () {
+                        callback(event.target.result);
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            if (uploadInput && coupleImg) {
+                uploadInput.addEventListener("change", function (event) {
+                    var file = event.target.files && event.target.files[0];
+                    if (!file) return;
+
+                    uploadLabel.textContent = "Cargando foto...";
+                    processImageToBase64(file, function (base64Url) {
+                        coupleImg.src = base64Url;
+                        uploadLabel.textContent = "Cambiar foto";
+                        if (exportStatusMsg) {
+                            exportStatusMsg.textContent = "✓ Foto lista. Pulsa «Descargar index.html listo».";
+                            exportStatusMsg.style.opacity = "1";
+                        }
+                    });
+                });
+            }
+
+            if (btnGuestPreview && customizerPanel) {
+                btnGuestPreview.addEventListener("click", function () {
+                    customizerPanel.style.display = "none";
+                });
+            }
+
+            if (btnExportHtml) {
+                btnExportHtml.addEventListener("click", function () {
+                    var docClone = document.documentElement.cloneNode(true);
+                    docClone.setAttribute("data-exported-guest", "true");
+
+                    var clonedPanel = docClone.querySelector("#photo-customizer-panel");
+                    if (clonedPanel) {
+                        clonedPanel.remove();
+                    }
+
+                    var clonedImg = docClone.querySelector("#couple-portrait-img");
+                    if (clonedImg && coupleImg) {
+                        clonedImg.setAttribute("src", coupleImg.src);
+                    }
+
+                    var clonedEnvScreen = docClone.querySelector("#envelope-screen");
+                    if (clonedEnvScreen) {
+                        clonedEnvScreen.style.display = "flex";
+                        clonedEnvScreen.style.opacity = "1";
+                    }
+                    var clonedEnvBox = docClone.querySelector("#wedding-envelope-box");
+                    if (clonedEnvBox) {
+                        clonedEnvBox.classList.remove("opened");
+                    }
+                    var clonedMain = docClone.querySelector("#invitation-content");
+                    if (clonedMain) {
+                        clonedMain.classList.add("hidden");
+                        clonedMain.style.opacity = "0";
+                    }
+                    var clonedParticles = docClone.querySelector("#gold-particles-layer");
+                    if (clonedParticles) {
+                        clonedParticles.innerHTML = "";
+                    }
+
+                    var finalHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+                    var blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+                    var downloadUrl = URL.createObjectURL(blob);
+
+                    var link = document.createElement("a");
+                    link.href = downloadUrl;
+                    link.download = "index.html";
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(function () {
+                        URL.revokeObjectURL(downloadUrl);
+                    }, 1500);
+
+                    if (exportStatusMsg) {
+                        exportStatusMsg.textContent = "✓ ¡Descargado! Súbelo a app.netlify.com/drop";
+                        exportStatusMsg.style.opacity = "1";
+                    }
+                });
+            }
+
+            window.handleVenueFallback = function (imgEl, title) {
+                imgEl.onerror = null;
+                var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
+                    '<rect width="800" height="500" fill="#ECE4D5"/>' +
+                    '<rect x="20" y="20" width="760" height="460" fill="none" stroke="#B89758" stroke-width="1.5"/>' +
+                    '<text x="400" y="245" font-family="Georgia, serif" font-size="24" fill="#232220" text-anchor="middle" font-style="italic">' + title + '</text>' +
+                    '<text x="400" y="280" font-family="sans-serif" font-size="13" fill="#6A7B64" text-anchor="middle" letter-spacing="3">EL GALLINERO DE VILLALBA</text>' +
+                    '</svg>';
+                imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+            };
+
+            // 4. CUENTA ATRÁS EN TIEMPO REAL
+            var elDays = document.getElementById("timer-days");
+            var elHours = document.getElementById("timer-hours");
+            var elMinutes = document.getElementById("timer-minutes");
+            var elSeconds = document.getElementById("timer-seconds");
+
+            function updateTimer() {
+                var now = Date.now();
+                var diff = WEDDING_DATE_MS - now;
+
+                if (diff <= 0) {
+                    elDays.textContent = "000";
+                    elHours.textContent = "00";
+                    elMinutes.textContent = "00";
+                    elSeconds.textContent = "00";
+                    return;
+                }
+
+                var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                var minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                var seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                elDays.textContent = String(days).padStart(3, "0");
+                elHours.textContent = String(hours).padStart(2, "0");
+                elMinutes.textContent = String(minutes).padStart(2, "0");
+                elSeconds.textContent = String(seconds).padStart(2, "0");
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+
+            // 5. UTILIDAD DE COPIA AL PORTAPAPELES
+            function copyStringToClipboard(text, callback) {
+                var textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand("copy");
+                    if (callback) callback();
+                } catch (err) {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(callback);
+                    }
+                }
+                document.body.removeChild(textArea);
+            }
+
+            var btnCopyIban = document.getElementById("btn-copy-iban");
+            var copyIbanLabel = document.getElementById("copy-iban-label");
+            var ibanCopiedMsg = document.getElementById("iban-copied-msg");
+
+            if (btnCopyIban) {
+                btnCopyIban.addEventListener("click", function () {
+                    copyStringToClipboard(CLEAN_IBAN, function () {
+                        ibanCopiedMsg.style.opacity = "1";
+                        copyIbanLabel.textContent = "¡IBAN copiado!";
+                        setTimeout(function () {
+                            ibanCopiedMsg.style.opacity = "0";
+                            copyIbanLabel.textContent = "Copiar número de cuenta";
+                        }, 3000);
+                    });
+                });
+            }
+
+            // 6. CONFIRMACIÓN DE ASISTENCIA (RSVP) DIRECTA AL CORREO
+            var rsvpForm = document.getElementById("rsvp-form");
+            var hotelFieldGroup = document.getElementById("hotel-field-group");
+            var allergiesFieldGroup = document.getElementById("allergies-field-group");
+            var confirmationCard = document.getElementById("rsvp-confirmation-card");
+            var formattedPreview = document.getElementById("rsvp-formatted-preview");
+            var btnCopyConfirmation = document.getElementById("btn-copy-confirmation");
+            var copyConfirmationLabel = document.getElementById("copy-confirmation-label");
+            var confirmationCopiedMsg = document.getElementById("confirmation-copied-msg");
+            var btnEditRsvp = document.getElementById("btn-edit-rsvp");
+
+            var latestRsvpText = "";
+
+            var attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+            attendanceRadios.forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    var attending = this.value.indexOf("Sí") !== -1;
+                    hotelFieldGroup.style.display = attending ? "block" : "none";
+                    allergiesFieldGroup.style.display = attending ? "block" : "none";
+                });
+            });
+
+            if (rsvpForm) {
+                rsvpForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    var guestName = document.getElementById("guest-name").value.trim();
+                    var attendanceVal = document.querySelector('input[name="attendance"]:checked').value;
+                    var isAttending = attendanceVal.indexOf("Sí") !== -1;
+                    var hotelVal = document.querySelector('input[name="hotel_option"]:checked').value;
+                    var hotelText = isAttending ? hotelVal : "No aplica";
+                    var allergiesVal = isAttending ? (document.getElementById("guest-allergies").value.trim() || "Ninguna") : "No aplica";
+                    var songVal = document.getElementById("guest-song").value.trim() || "Sin comentario adicional";
+
+                    latestRsvpText =
+                        "¡Hola Águeda y Christian!\n\n" +
+                        "Os confirmo mi respuesta para vuestra boda del 21 de agosto de 2027 en El Gallinero de Villalba:\n\n" +
+                        "• Nombre y apellidos: " + guestName + "\n" +
+                        "• Asistencia: " + attendanceVal + "\n" +
+                        "• Reserva de Hotel (10% dto.): " + hotelText + "\n" +
+                        "• Alergias o intolerancias: " + allergiesVal + "\n" +
+                        "• Mensaje o canción: " + songVal + "\n\n" +
+                        "¡Un abrazo enorme!";
+
+                    rsvpForm.classList.add("hidden");
+                    confirmationCard.classList.remove("hidden");
+                    formattedPreview.textContent = latestRsvpText;
+
+                    var mailSubject = encodeURIComponent("Confirmación Boda Águeda & Christian - " + guestName);
+                    var mailBody = encodeURIComponent(latestRsvpText);
+                    window.location.href = "mailto:" + TARGET_EMAIL + "?subject=" + mailSubject + "&body=" + mailBody;
+                });
+            }
+
+            if (btnCopyConfirmation) {
+                btnCopyConfirmation.addEventListener("click", function () {
+                    copyStringToClipboard(latestRsvpText, function () {
+                        confirmationCopiedMsg.style.opacity = "1";
+                        copyConfirmationLabel.textContent = "¡Copiado!";
+                        setTimeout(function () {
+                            confirmationCopiedMsg.style.opacity = "0";
+                            copyConfirmationLabel.textContent = "Copiar resumen";
+                        }, 3000);
+                    });
+                });
+            }
+
+            if (btnEditRsvp) {
+                btnEditRsvp.addEventListener("click", function () {
+                    confirmationCard.classList.add("hidden");
+                    rsvpForm.classList.remove("hidden");
+                });
+            }
+
+            // 7. APARICIÓN SUAVE AL HACER SCROLL
+            function revealVisibleSections() {
+                var sections = document.querySelectorAll(".fade-section");
+                var threshold = window.innerHeight - 40;
+                sections.forEach(function (sec) {
+                    if (sec.getBoundingClientRect().top < threshold) {
+                        sec.classList.add("is-visible");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", revealVisibleSections);
+        })();
+    </script>
 </body>
-
 </html>
